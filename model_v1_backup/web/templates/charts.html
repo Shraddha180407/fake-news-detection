@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Charts | Fake News Detection{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="text-mint mb-3">Data Visualization</h2>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="row g-4">
+    <!-- Fake vs Real Distribution -->
+    <div class="col-lg-6">
+      <div class="panel panel-chart h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-mint mb-0">Fake vs Real Distribution</h5>
+          <span class="badge bg-secondary">Overall</span>
+        </div>
+        <div class="chart-container">
+          <img class="img-fluid rounded-3 shadow-sm" src="{{ url_for('static', filename='pie_overall.png') }}" alt="Fake vs Real Distribution">
+        </div>
+        <p class="text-light small mt-3 fw-medium">Shows the proportion of articles classified as fake vs real by our hybrid LSTM model.</p>
+      </div>
+    </div>
+
+    <!-- Language Distribution -->
+    <div class="col-lg-6">
+      <div class="panel panel-chart h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-mint mb-0">Language Distribution</h5>
+          <span class="badge bg-secondary">Multilingual</span>
+        </div>
+        <div class="chart-container">
+          <img class="img-fluid rounded-3 shadow-sm" src="{{ url_for('static', filename='pie_language.png') }}" alt="Language Distribution">
+        </div>
+        <p class="text-light small mt-3 fw-medium">Distribution of articles across supported languages (Gujarati, Hindi,English).</p>
+      </div>
+    </div>
+
+    <!-- Sentiment Analysis -->
+    <div class="col-lg-8 mx-auto">
+      <div class="panel panel-chart">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-mint mb-0">Sentiment Analysis (VADER)</h5>
+          <span class="badge bg-secondary">Sentiment</span>
+        </div>
+        <div class="chart-container">
+          <img class="img-fluid rounded-3 shadow-sm" src="{{ url_for('static', filename='pie_sentiment.png') }}" alt="Sentiment Analysis">
+        </div>
+        <p class="text-light small mt-3 fw-medium">VADER sentiment scores bucketed into positive, neutral, and negative categories.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Information -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="panel">
+        <h6 class="text-mint mb-3">About These Charts</h6>
+        <div class="row">
+          <div class="col-md-4">
+            <h6>Fake vs Real</h6>
+            <p class="small text-light">Based on hybrid LSTM predictions with confidence scores. Higher confidence indicates more reliable classification.</p>
+          </div>
+          <div class="col-md-4">
+            <h6>Language Support</h6>
+            <p class="small text-light">Our system processes multiple Indian languages and translates them to English for consistent analysis.</p>
+          </div>
+          <div class="col-md-4">
+            <h6>Sentiment Analysis</h6>
+            <p class="small text-light">VADER (Valence Aware Dictionary and sEntiment Reasoner) provides rule-based sentiment scoring.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

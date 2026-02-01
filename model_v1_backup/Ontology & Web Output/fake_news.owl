@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/fakeNews#"
+     xml:base="http://example.org/fakeNews"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+    <owl:Ontology rdf:about="http://example.org/fakeNews"/>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="http://example.org/fakeNews#NewsArticle"/>
+    <owl:Class rdf:about="http://example.org/fakeNews#FakeNews">
+        <rdfs:subClassOf rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/fakeNews#RealNews">
+        <rdfs:subClassOf rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/fakeNews#ConspiracyNews">
+        <rdfs:subClassOf rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+    </owl:Class>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="http://example.org/fakeNews#hasScore">
+        <rdfs:domain rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/fakeNews#hasSentiment">
+        <rdfs:domain rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/fakeNews#hasDate">
+        <rdfs:domain rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/fakeNews#hasSource">
+        <rdfs:domain rdf:resource="http://example.org/fakeNews#NewsArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>

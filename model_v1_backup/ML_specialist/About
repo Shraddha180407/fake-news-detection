@@ -1,0 +1,52 @@
+Machine Learning Specialist – Classification & Scoring
+
+DEFINITION- The Machine Learning Specialist is responsible for developing and evaluating the classification model that determines whether news articles are real or fake. 
+
+DETAILED EXPLANATION:
+A hybrid deep learning model that combines textual features with structured sentiment features to detect fake news. The approach leverages Natural Language Processing (NLP) and Machine Learning techniques to improve prediction accuracy.
+
+PRE INSTALLATION:
+
+ | Library Name     | Minimum Version                                                |
+ | ---------------- | -------------------------------------------------------------- |
+ |  pandas          |  >=1.3.0                                                       |
+ |  numpy           |  >=1.20.0                                                      |
+ |  scikit-learn    |  >=0.24.0                                                      |
+ |  tensorflow      |  >=2.7.0 (recommended 2.10 for compatibility with Python 3.9)  |
+
+
+Key Steps & Features:
+
+    1.Dataset Loading & Preprocessing
+
+        Reads the dataset final_feature_enriched_data.csv.
+        Uses the cleaned_text field to prepare input text.
+        Handles missing values and encodes target labels.
+
+    2.Feature Engineering combines textual data with structured features:
+
+            textblob_polarity
+            textblob_subjectivity
+            vader_sentiment
+
+    3.Data Preparation    
+    
+        Splits data into training and testing sets (70/30).
+        Tokenizes and pads text sequences (max length 200).
+        Scales structured numeric features using StandardScaler.
+
+    4.Hybrid LSTM Model Architecture
+
+        Text Branch: Uses Embedding → LSTM → Dropout to learn patterns from text.
+        Structured Branch: Processes sentiment scores via Dense layers.
+        Merging: Concatenates both branches and passes through Dense layers for final prediction.
+        Output: Binary classification using a sigmoid activation.
+
+    5.Model Training
+
+        Optimized with Adam, Binary Crossentropy loss, and EarlyStopping to prevent overfitting.
+        Uses validation split for monitoring.
+
+    6.Prediction & Output:
+    
+        Generates probability scores and predi

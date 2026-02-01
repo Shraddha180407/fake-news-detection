@@ -1,0 +1,23 @@
+NLP Specialist – Feature Extraction & Semantic Analysis
+Main Responsibilities:
+
+Extract meaningful features from text
+
+Analyze sentiment, topics, and named entities
+
+Detailed Tasks:
+
+Load cleaned data using pandas
+
+Perform sentiment analysis using TextBlob and VADER
+
+Extract top keywords using TF-IDF (sklearn)
+
+Perform Named Entity Recognition (NER) using spaCy
+
+Save enriched dataset with all new features
+
+Deliverable:
+
+feature_enriched_data.csv
+Includes sentiment scores, keywords, named entities

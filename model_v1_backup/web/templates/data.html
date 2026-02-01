@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Data | Fake News Detection{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="text-mint mb-3">Data Explorer</h2>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="panel mb-4">
+    <form method="post" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Start date</label>
+        <input type="date" name="start_date" value="{{ start_date }}" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">End date</label>
+        <input type="date" name="end_date" value="{{ end_date }}" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Predicted label</label>
+        <select name="sentiment" class="form-select">
+          <option value="all" {{ 'selected' if sentiment=='all' else '' }}>All</option>
+          <option value="fake" {{ 'selected' if sentiment=='fake' else '' }}>Fake</option>
+          <option value="real" {{ 'selected' if sentiment=='real' else '' }}>Real</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-mint w-100">
+          <i class="bi bi-funnel"></i> Apply Filters
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Data table -->
+  <div class="panel">
+    <div class="table-responsive">
+      <table class="table table-dark table-striped align-middle">
+        <thead>
+          <tr>
+            {% for c in columns %}
+            <th class="text-mint">{{ c.replace('_', ' ').title() }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            {% for c in columns %}
+            <td>
+              {% if c == 'predicted_label' %}
+                <span class="badge {% if r[c] == '1' %}bg-success{% else %}bg-danger{% endif %}">
+                  {{ 'Real' if r[c] == '1' else 'Fake' }}
+                </span>
+              {% elif c == 'vader_sentiment' %}
+                {% set sentiment_val = r[c]|float if r[c]|string != 'nan' else 0 %}
+                <span class="badge {% if sentiment_val > 0.05 %}bg-success{% elif sentiment_val < -0.05 %}bg-danger{% else %}bg-secondary{% endif %}">
+                  {{ "%.3f"|format(sentiment_val) }}
+                </span>
+              {% elif c == 'score_probability' %}
+                {% set prob = r[c]|float if r[c]|string != 'nan' else 0 %}
+                <div class="progress" style="height: 20px;">
+                  <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="{{ (prob * 100)|round(1) }}%" style="width: 0%" data-width="{{ (prob * 100)|round(1) }}">
+                    {{ "%.1f"|format(prob * 100) }}%
+                  </div>
+                </div>
+              {% else %}
+                {{ r[c] }}
+              {% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination (max 3 pages) -->
+  {% if total_pages > 1 %}
+  <nav aria-label="Page navigation" class="d-flex justify-content-center mt-4">
+    <ul class="pagination pagination-dark">
+      <li class="page-item {% if page<=1 %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('data_page', page=page-1, start_date=start_date, end_date=end_date, sentiment=sentiment) }}">Previous</a>
+      </li>
+      {% for p in range(1, total_pages+1) %}
+      <li class="page-item {% if p==page %}active{% endif %}">
+        <a class="page-link" href="{{ url_for('data_page', page=p, start_date=start_date, end_date=end_date, sentiment=sentiment) }}">{{ p }}</a>
+      </li>
+      {% endfor %}
+      <li class="page-item {% if page>=total_pages %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('data_page', page=page+1, start_date=start_date, end_date=end_date, sentiment=sentiment) }}">Next</a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+
+  <div class="text-center text-light ">
+    <p>Showing {{ rows|length }} rows • Page {{ page }} of {{ total_pages }} • Max {{ total_pages }} pages.</p>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var bars = document.querySelectorAll('.progress-bar[data-width]');
+      bars.forEach(function(bar) {
+        var w = parseFloat(bar.getAttribute('data-width'));
+        if (!isNaN(w)) {
+          bar.style.width = w + '%';
+        }
+      });
+    });
+  </script>
+</div>
+{% endblock %}
+
